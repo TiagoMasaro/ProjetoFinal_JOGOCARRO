@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Garage Customs — personalize seu Sedan, organize projetos e desbloqueie conquistas.">
+  <title>Garage Customs | Minha Garagem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-theme="dark">
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#editor" aria-label="Voltar ao editor Garage Customs">
+        <span class="brand-mark">GC</span>
+        <span class="brand-copy">
+          <strong id="garageTitle">MINHA GARAGEM</strong>
+          <small>GARAGE CUSTOMS · YOUR STYLE. YOUR RIDE.</small>
+        </span>
+      </a>
+
+      <div class="file-actions" aria-label="Ações do projeto">
+        <button class="button button-outline" id="themeToggle" type="button" aria-label="Alternar tema">☼ <span>Tema claro</span></button>
+        <button class="button button-outline" id="loadJsonBtn" type="button">↑ <span>Carregar JSON</span></button>
+        <button class="button primary" id="saveJsonBtn" type="button">↓ <span>Salvar JSON</span></button>
+        <input id="jsonFileInput" type="file" accept=".json,application/json" hidden>
+      </div>
+    </header>
+
+    <main class="page-content" id="editor">
+      <section class="welcome-row">
+        <div>
+          <h1>Monte seu carro.</h1>
+          <p>Personalize o Sedan, registre suas combinações e organize sua coleção na garagem.</p>
+        </div>
+        <span class="session-note">As alterações ficam nesta sessão até você exportar o JSON.</span>
+      </section>
+
+      <div class="customizer-layout">
+        <section class="preview-panel" aria-label="Prévia do veículo">
+          <div class="preview-top">
+            <div>
+              <span class="eyebrow">SEU PROJETO ATUAL</span>
+              <h2 id="previewCarName">Sedan</h2>
+            </div>
+            <span class="status-pill" id="editorStatus">RASCUNHO</span>
+          </div>
+
+          <div class="car-stage">
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div class="stage-glow" aria-hidden="true"></div>
+            <div id="carPreview" class="car-preview"></div>
+            <span class="stage-caption">GARAGE CUSTOMS · PERSONALIZAÇÃO DIGITAL</span>
+          </div>
+
+          <div class="preview-footer">
+            <span class="preview-hint" id="previewHint">Escolha as opções e registre o projeto na sua garagem.</span>
+          </div>
+        </section>
+
+        <aside class="controls-panel" aria-label="Opções de customização">
+          <section class="control-section">
+            <div class="control-heading">
+              <span class="control-number">01</span>
+              <div>
+                <h3>Modelo do veículo</h3>
+                <p>O Garage Customs trabalha com um Sedan personalizável.</p>
+              </div>
+            </div>
+            <select id="customCarSelect" class="wide-select" aria-label="Veículo" disabled>
+              <option value="sedan">Sedan</option>
+            </select>
+          </section>
+
+          <div class="control-divider"></div>
+
+          <section class="control-section">
+            <div class="control-heading">
+              <span class="control-number">02</span>
+              <div>
+                <h3>Pintura</h3>
+                <p>Defina a cor da carroceria.</p>
+              </div>
+            </div>
+            <div class="color-grid" id="colorOptions" aria-label="Cores disponíveis">
+              <button class="color-option selected" type="button" data-color="#e85b25" data-colorname="Laranja" style="--swatch:#e85b25" aria-label="Laranja" aria-pressed="true"></button>
+              <button class="color-option" type="button" data-color="#e53945" data-colorname="Vermelho" style="--swatch:#e53945" aria-label="Vermelho" aria-pressed="false"></button>
+              <button class="color-option" type="button" data-color="#2469bd" data-colorname="Azul" style="--swatch:#2469bd" aria-label="Azul" aria-pressed="false"></button>
+              <button class="color-option" type="button" data-color="#dedede" data-colorname="Prata" style="--swatch:#dedede" aria-label="Prata" aria-pressed="false"></button>
+              <button class="color-option" type="button" data-color="#24262b" data-colorname="Preto" style="--swatch:#24262b" aria-label="Preto" aria-pressed="false"></button>
+              <button class="color-option" type="button" data-color="#f0c94b" data-colorname="Amarelo" style="--swatch:#f0c94b" aria-label="Amarelo" aria-pressed="false"></button>
+              <button class="color-option" type="button" data-color="#2a9b69" data-colorname="Verde" style="--swatch:#2a9b69" aria-label="Verde" aria-pressed="false"></button>
+              <button class="color-option" type="button" data-color="#f0eee9" data-colorname="Branco" style="--swatch:#f0eee9" aria-label="Branco" aria-pressed="false"></button>
+              <button class="color-option" type="button" data-color="#777d86" data-colorname="Cinza" style="--swatch:#777d86" aria-label="Cinza" aria-pressed="false"></button>
+              <button class="color-option" type="button" data-color="#7849ad" data-colorname="Roxo" style="--swatch:#7849ad" aria-label="Roxo" aria-pressed="false"></button>
+              <button class="color-option" type="button" data-color="#e77eaa" data-colorname="Rosa" style="--swatch:#e77eaa" aria-label="Rosa" aria-pressed="false"></button>
+              <button class="color-option" type="button" data-color="#555a63" data-colorname="Grafite" style="--swatch:#555a63" aria-label="Grafite" aria-pressed="false"></button>
+              <button class="color-option" type="button" data-color="#5eb8d8" data-colorname="Azul claro" style="--swatch:#5eb8d8" aria-label="Azul claro" aria-pressed="false"></button>
+            </div>
+            <div class="selected-color-line">Cor selecionada: <strong id="selectedColorName">Laranja</strong></div>
+          </section>
+
+          <div class="control-divider"></div>
+
+          <section class="control-section">
+            <div class="control-heading">
+              <span class="control-number">03</span>
+              <div>
+                <h3>Jogo de rodas</h3>
+                <p>Escolha o estilo que combina com o projeto.</p>
+              </div>
+            </div>
+            <div class="wheel-options" id="wheelOptions">
+              <button class="wheel-option selected" type="button" data-wheel="multi" aria-pressed="true">
+                <span class="wheel-icon wheel-multi">✳</span>
+                <span><strong>Multi-raios</strong><small>Esportivo clássico</small></span>
+              </button>
+              <button class="wheel-option" type="button" data-wheel="five" aria-pressed="false">
+                <span class="wheel-icon">✦</span>
+                <span><strong>5 pontas</strong><small>Visual agressivo</small></span>
+              </button>
+              <button class="wheel-option" type="button" data-wheel="mesh" aria-pressed="false">
+                <span class="wheel-icon">▦</span>
+                <span><strong>Mesh</strong><small>Estilo racing</small></span>
+              </button>
+              <button class="wheel-option" type="button" data-wheel="black" aria-pressed="false">
+                <span class="wheel-icon">●</span>
+                <span><strong>Black edition</strong><small>Todo preto</small></span>
+              </button>
+            </div>
+          </section>
+
+          <div class="control-divider"></div>
+
+          <section class="control-section suspension-section">
+            <div class="control-heading">
+              <span class="control-number">04</span>
+              <div>
+                <h3>Altura da suspensão</h3>
+                <p>Ajuste a altura visual da carroceria.</p>
+              </div>
+            </div>
+            <div class="suspension-control">
+              <div class="suspension-labels"><span>Rebaixada</span><strong id="suspensionValue">50%</strong><span>Elevada</span></div>
+              <input id="suspensionSlider" type="range" min="0" max="100" step="1" value="50" aria-label="Altura da suspensão">
+            </div>
+          </section>
+
+          <div class="control-divider"></div>
+
+          <section class="control-section">
+            <div class="control-heading">
+              <span class="control-number">05</span>
+              <div>
+                <h3>Acessórios</h3>
+                <p>Adicione detalhes ao seu carro.</p>
+              </div>
+            </div>
+            <div class="accessory-list">
+              <label class="accessory-row">
+                <span class="accessory-emoji">🏁</span>
+                <span><strong>Aerofólio esportivo</strong><small>Visual de pista</small></span>
+                <input type="checkbox" id="spoilerToggle">
+              </label>
+              <label class="accessory-row">
+                <span class="accessory-emoji">〰</span>
+                <span><strong>Faixas laterais</strong><small>Detalhe de composição</small></span>
+                <input type="checkbox" id="stripesToggle">
+              </label>
+              <label class="accessory-row">
+                <span class="accessory-emoji">💡</span>
+                <span><strong>Neon inferior</strong><small>Iluminação azul</small></span>
+                <input type="checkbox" id="neonToggle">
+              </label>
+              <label class="accessory-row">
+                <span class="accessory-emoji">⚡</span>
+                <span><strong>Kit aerodinâmico</strong><small>Saias e splitter</small></span>
+                <input type="checkbox" id="bodykitToggle">
+              </label>
+            </div>
+          </section>
+
+          <div class="control-divider"></div>
+
+          <section class="project-form-section">
+            <div class="control-heading">
+              <span class="control-number">06</span>
+              <div>
+                <h3 id="projectFormTitle">Identifique seu projeto</h3>
+                <p>Dê um nome e escolha o estilo antes de registrar.</p>
+              </div>
+            </div>
+            <label class="field-label" for="projectNameInput">Nome do projeto</label>
+            <input class="text-input" id="projectNameInput" maxlength="60" placeholder="Ex.: Sedan Noturno" autocomplete="off">
+            <label class="field-label" for="projectStyleSelect">Estilo</label>
+            <select class="wide-select" id="projectStyleSelect">
+              <option value="esportivo">Esportivo</option>
+              <option value="classico">Clássico</option>
+              <option value="elegante">Elegante</option>
+              <option value="urbano">Urbano</option>
+            </select>
+            <div class="form-actions">
+              <button class="button primary full-button" id="saveProjectBtn" type="button">＋ Adicionar à Garagem</button>
+              <button class="button button-outline full-button" id="cancelEditBtn" type="button" hidden>Cancelar edição</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="garage-section" id="garage">
+        <div class="section-heading-row">
+          <div>
+            <span class="eyebrow">SEUS PROJETOS</span>
+            <h2>Minha Garagem</h2>
+            <p>Gerencie, pesquise, filtre e favorite suas personalizações.</p>
+          </div>
+          <div class="garage-count" aria-live="polite"><strong id="garageCount">0</strong><span>projetos</span></div>
+        </div>
+
+        <div class="garage-tools">
+          <div class="filter-field search-field">
+            <label class="field-label" for="searchProjects">Pesquisar</label>
+            <input class="text-input" id="searchProjects" type="search" placeholder="Buscar pelo nome...">
+          </div>
+          <div class="filter-field">
+            <label class="field-label" for="filterStyle">Estilo</label>
+            <select class="wide-select" id="filterStyle">
+              <option value="all">Todos</option>
+              <option value="esportivo">Esportivo</option>
+              <option value="classico">Clássico</option>
+              <option value="elegante">Elegante</option>
+              <option value="urbano">Urbano</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label class="field-label" for="filterColor">Pintura</label>
+            <select class="wide-select" id="filterColor">
+              <option value="all">Todas</option>
+              <option value="#e85b25">Laranja</option>
+              <option value="#e53945">Vermelho</option>
+              <option value="#2469bd">Azul</option>
+              <option value="#dedede">Prata</option>
+              <option value="#24262b">Preto</option>
+              <option value="#f0c94b">Amarelo</option>
+              <option value="#2a9b69">Verde</option>
+              <option value="#f0eee9">Branco</option>
+              <option value="#777d86">Cinza</option>
+              <option value="#7849ad">Roxo</option>
+              <option value="#e77eaa">Rosa</option>
+              <option value="#555a63">Grafite</option>
+              <option value="#5eb8d8">Azul claro</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label class="field-label" for="filterWheel">Rodas</label>
+            <select class="wide-select" id="filterWheel">
+              <option value="all">Todas</option>
+              <option value="multi">Multi-raios</option>
+              <option value="five">5 pontas</option>
+              <option value="mesh">Mesh</option>
+              <option value="black">Black edition</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <label class="favorite-filter"><input type="checkbox" id="onlyFavorites"> <span>★ Só favoritos</span></label>
+            <button class="button button-outline" id="clearFiltersBtn" type="button">Limpar filtros</button>
+          </div>
+        </div>
+
+        <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+        <p class="results-note" id="resultsNote"></p>
+      </section>
+
+      <section class="dashboard-layout" aria-label="Resumo da garagem">
+        <section class="dashboard-panel">
+          <div class="section-heading compact-heading">
+            <span class="eyebrow">VISÃO GERAL</span>
+            <h2>Painel da Garagem</h2>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><span>Projetos</span><strong id="statProjects">0</strong></article>
+            <article class="stat-card"><span>Favoritos</span><strong id="statFavorites">0</strong></article>
+            <article class="stat-card"><span>Conquistas</span><strong id="statAchievements">0/4</strong></article>
+          </div>
+          <div class="style-stats" id="styleStats"></div>
+        </section>
+
+        <section class="dashboard-panel achievements-panel">
+          <div class="section-heading compact-heading">
+            <span class="eyebrow">PROGRESSO</span>
+            <h2>Conquistas</h2>
+          </div>
+          <div class="achievement-list" id="achievementList"></div>
+        </section>
+      </section>
+
+      <section class="settings-panel" aria-label="Identidade da garagem">
+        <div>
+          <span class="eyebrow">PERSONALIZAÇÃO</span>
+          <h2>Identidade da garagem</h2>
+          <p>Escolha o nome que aparece no cabeçalho e a aparência da interface.</p>
+        </div>
+        <div class="settings-controls">
+          <label class="settings-name" for="garageNameInput">
+            <span class="field-label">Nome da garagem</span>
+            <input class="text-input" id="garageNameInput" maxlength="30" value="Minha Garagem" placeholder="Minha Garagem">
+          </label>
+          <button class="button button-outline" id="settingsThemeToggle" type="button">Alternar para tema claro</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>GARAGE CUSTOMS</span>
+        <span>PERSONALIZE · ORGANIZE · CONQUISTE · EXPORTE</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
